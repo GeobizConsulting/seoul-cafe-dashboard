@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --color-slate-900: #0f172a;
+  /* Explicitly define if needed, but usually built-in */
+}
+
+:root {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 2.8em;
+  line-height: 1.1;
+}
+
+/* In v4, we can usually just use utility classes directly without @layer base for body bg */
+body {
+  @apply bg-slate-900 text-white font-sans;
+}

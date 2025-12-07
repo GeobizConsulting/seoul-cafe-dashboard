@@ -1,0 +1,102 @@
+import React, { useMemo } from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { Coffee, MapPin, TrendingUp } from 'lucide-react';
+
+const StatusSection = ({ analysis }) => {
+    const { totalCafes, districtData, topDistricts } = analysis;
+
+    const COLORS = ['#60A5FA', '#3B82F6', '#2563EB', '#1D4ED8', '#1E40AF'];
+
+    // Hardcoded data provided by user
+    const dongData = [
+        { name: '서교동', value: 586 },
+        { name: '역삼1동', value: 466 },
+        { name: '종로1.2.3.4가동', value: 385 },
+        { name: '여의동', value: 340 },
+        { name: '가산동', value: 307 },
+        { name: '명동', value: 248 },
+        { name: '연남동', value: 246 },
+        { name: '가양1동', value: 244 },
+        { name: '한강로동', value: 220 },
+        { name: '신촌동', value: 219 },
+        { name: '문정2동', value: 211 },
+    ];
+
+    return (
+        <div className="space-y-8 animate-fade-in">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+                    <div className="flex items-center space-x-4">
+                        <div className="p-3 bg-blue-500/20 rounded-lg">
+                            <Coffee className="text-blue-400" size={24} />
+                        </div>
+                        <div>
+                            <p className="text-slate-400 text-sm">총 카페 수</p>
+                            <h3 className="text-2xl font-bold text-white">{totalCafes.toLocaleString()}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+                    <div className="flex items-center space-x-4">
+                        <div className="p-3 bg-purple-500/20 rounded-lg">
+                            <MapPin className="text-purple-400" size={24} />
+                        </div>
+                        <div>
+                            <p className="text-slate-400 text-sm">분석된 자치구 수</p>
+                            <h3 className="text-2xl font-bold text-white">{districtData.length}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+                    <div className="flex items-center space-x-4">
+                        <div className="p-3 bg-emerald-500/20 rounded-lg">
+                            <TrendingUp className="text-emerald-400" size={24} />
+                        </div>
+                        <div>
+                            <p className="text-slate-400 text-sm">최다 분포 지역</p>
+                            <h3 className="text-2xl font-bold text-white">{dongData[0].name}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+                <h3 className="text-xl font-bold text-white mb-6">행정동별 카페 분포</h3>
+                <div className="h-[300px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={dongData}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
+                            <XAxis
+                                dataKey="name"
+                                stroke="#94a3b8"
+                                tick={{ fill: '#94a3b8', fontSize: 12 }}
+                                tickLine={false}
+                                axisLine={false}
+                                interval={0}
+                            />
+                            <YAxis
+                                stroke="#94a3b8"
+                                tick={{ fill: '#94a3b8' }}
+                                tickLine={false}
+                                axisLine={false}
+                            />
+                            <Tooltip
+                                contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155', color: '#f8fafc' }}
+                                cursor={{ fill: 'rgba(255,255,255,0.05)' }}
+                            />
+                            <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+                                {dongData.map((entry, index) => (
+                                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                ))}
+                            </Bar>
+                        </BarChart>
+                    </ResponsiveContainer>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default StatusSection;
