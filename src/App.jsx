@@ -50,7 +50,7 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-900 text-white font-sans selection:bg-blue-500/30">
       <header className="border-b border-slate-700 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className={`mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between ${activeTab === 'map' ? 'w-[150%] max-w-none' : 'w-full max-w-7xl'}`}>
           <div className="flex items-center space-x-3">
             <div className="bg-gradient-to-tr from-blue-500 to-purple-600 p-2 rounded-lg">
               <MapIcon size={24} className="text-white" />
@@ -77,7 +77,7 @@ function App() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className={`mx-auto px-4 sm:px-6 lg:px-8 py-8 ${activeTab === 'map' ? 'w-[150%] max-w-none' : 'w-full max-w-7xl'}`}>
         {!geoJsonData ? (
           <div className="max-w-xl mx-auto mt-20">
             <div className="text-center mb-10">
@@ -94,7 +94,7 @@ function App() {
               </h2>
               <p className="text-slate-400">
                 {activeTab === 'dashboard'
-                  ? `약 ${analysis.totalCafes.toLocaleString()}개의 서울시 카페 데이터를 분석 중입니다.`
+                  ? `서울에는 ${analysis.totalCafes.toLocaleString()}개의 카페가 있습니다. 본 페이지는 서울 내 카페 분포 현황을 살펴볼 수 있는 대시보드입니다.`
                   : '서울 모든 카페 위치를 자유롭게 탐색할 수 있는 지도입니다.'}
               </p>
             </div>
